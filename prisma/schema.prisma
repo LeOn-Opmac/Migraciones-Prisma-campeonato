@@ -1,0 +1,64 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Equipo {
+  id      Int      @id @default(autoincrement())
+  nombre  String
+  ciudad  String
+
+  jugadores      Jugador[]
+  partidosLocal  Partido[] @relation("EquipoLocal")
+  partidosVisitante Partido[] @relation("EquipoVisitante")
+
+  @@map("equipo")
+}
+
+model Jugador {
+  id         Int     @id @default(autoincrement())
+  nombre     String
+  edad       Int     // Corregido de STRING a Int para lógica de edad
+  equipo_id  Int     // Corregido de STRING a Int para ID
+
+  equipo     Equipo  @relation(fields: [equipo_id], references: [id])
+
+  @@map("jugador")
+}
+
+model Campeonato {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  fecha_inicio DateTime
+  fecha_fin    DateTime?
+
+  partidos     Partido[]
+
+  @@map("campeonato")
+}
+
+model Partido {
+  id                  Int       @id @default(autoincrement())
+  campeonatoId        Int       // Corregido de STRING a Int para ID
+  equipoLocalId       Int       // Corregido de STRING a Int para ID
+  equipoVisitanteId   Int       // Corregido de STRING a Int para ID
+  fecha               DateTime
+  resultado           String?
+
+  campeonato          Campeonato @relation(fields: [campeonatoId], references: [id])
+  equipoLocal         Equipo     @relation("EquipoLocal", fields: [equipoLocalId], references: [id])
+  equipoVisitante     Equipo     @relation("EquipoVisitante", fields: [equipoVisitanteId], references: [id])
+
+  @@map("partido")
+}
+
