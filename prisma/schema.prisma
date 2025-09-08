@@ -14,42 +14,38 @@ generator client {
 }
 
 model Equipo {
-  id      Int      @id @default(autoincrement())
-  nombre  String
-  ciudad  String
-  jugadores      Jugador[]
-  partidosLocal  Partido[] @relation("EquipoLocal")
-  partidosVisitante Partido[] @relation("EquipoVisitante")
+  id     Int    @id @default(autoincrement())
+  nombre String
+  ciudad String
+
   @@map("equipo")
 }
 
 model Jugador {
-  id         Int     @id @default(autoincrement())
-  nombre     String
-  edad       Int
-  equipo_id  Int
-  equipo     Equipo  @relation(fields: [equipo_id], references: [id])
+  id        Int    @id @default(autoincrement())
+  nombre    String
+  edad      Int
+  equipo_id Int
+
   @@map("jugador")
 }
 
 model Campeonato {
-  id           Int      @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   nombre       String
   fecha_inicio DateTime
   fecha_fin    DateTime?
-  partidos     Partido[]
+
   @@map("campeonato")
 }
 
 model Partido {
-  id                  Int       @id @default(autoincrement())
-  campeonatoId        Int
-  equipoLocalId       Int
-  equipoVisitanteId   Int
-  fecha               DateTime
-  resultado           String?
-  campeonato          Campeonato @relation(fields: [campeonatoId], references: [id])
-  equipoLocal         Equipo     @relation("EquipoLocal", fields: [equipoLocalId], references: [id])
-  equipoVisitante     Equipo     @relation("EquipoVisitante", fields: [equipoVisitanteId], references: [id])
+  id                Int      @id @default(autoincrement())
+  campeonatoId      Int
+  equipoLocalId     Int
+  equipoVisitanteId Int
+  fecha             DateTime
+  resultado         String?
+
   @@map("partido")
 }
